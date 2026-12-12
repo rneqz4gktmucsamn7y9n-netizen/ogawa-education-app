@@ -24,7 +24,7 @@ create or replace function public.ogawa_training_owner() returns boolean languag
 create or replace function public.ogawa_training_instructor() returns boolean language sql stable security definer set search_path='' as $$select public.ogawa_training_owner() or exists(select 1 from public.ogawa_training_staff where user_id=auth.uid())$$;
 create or replace function public.ogawa_training_store(s text) returns boolean language sql stable security definer set search_path='' as $$select public.ogawa_training_owner() or exists(select 1 from public.ogawa_training_scopes where user_id=auth.uid() and store_id=s)$$;
 create or replace function public.ogawa_training_learner() returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from public.ogawa_learners l join auth.users u on u.id=l.user_id where l.user_id=auth.uid() and l.active and u.email_confirmed_at is not null)$$;
-create or replace function public.ogawa_training_person(p uuid) returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from public.ogawa_learners l where l.user_id=p and public.ogawa_training_store(l.store_id))$$;
+create or replace function public.ogawa_training_person(p uuid) returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from public.ogawa_learners l where l.user_id=p and (public.ogawa_training_owner() or (l.active and public.ogawa_training_store(l.store_id))))$$;
 create or replace function public.ogawa_learner_route() returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from public.ogawa_learners where user_id=auth.uid())$$;
 
 create or replace function public.ogawa_event_actor_name() returns trigger language plpgsql security definer set search_path='' as $$begin
@@ -54,7 +54,7 @@ create policy training_staff_read on public.ogawa_training_staff for select to a
 drop policy if exists training_scopes_read on public.ogawa_training_scopes;
 create policy training_scopes_read on public.ogawa_training_scopes for select to authenticated using(user_id=auth.uid() or public.ogawa_training_owner());
 drop policy if exists training_learners_read on public.ogawa_learners;
-create policy training_learners_read on public.ogawa_learners for select to authenticated using(public.ogawa_training_store(store_id) or (user_id=auth.uid() and public.ogawa_training_learner()));
+create policy training_learners_read on public.ogawa_learners for select to authenticated using(public.ogawa_training_owner() or (active and public.ogawa_training_store(store_id)) or (user_id=auth.uid() and public.ogawa_training_learner()));
 drop policy if exists training_items_read on public.ogawa_learning_items;
 create policy training_items_read on public.ogawa_learning_items for select to authenticated using(public.ogawa_training_instructor() or (active and audience<>'employee' and public.ogawa_training_learner()));
 drop policy if exists training_versions_read on public.ogawa_item_versions;
