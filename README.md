@@ -15,12 +15,16 @@
 
 `database/open-registration.sql` や `approval-setup.sql` は旧手順の履歴です。本人用アプリを導入した後に旧自動editor付与の設定へ戻さないでください。
 
+退職した社員の完全削除は追加の `database/delete-employee.sql` が必要です。[設定と操作手順](database/delete-employee.md) を参照してください。
+
 ## テスト
 
 - `tests/learner-security.cjs`: PGlite（PostgreSQL）を使ったRLS・登録・判定・移行・既存データ保持テスト
 - `tests/drink-security.cjs`: 実技＋営業中3回連続・再確認・再教育・店舗設定承認・既存データ保持のPostgreSQLテスト
 - `tests/drink-browser.cjs`: ドリンクの確認記録・判定・教育予定・店舗設定・本人表示のスマホ操作テスト
 - `tests/learner-browser.cjs`: PlaywrightとモックAPIによるスマホ幅の操作テスト
+- `tests/delete-employee-security.cjs`: 社員削除の管理者権限・対象確認・アカウント保護・ロールバックのPostgreSQLテスト
+- `tests/delete-employee-browser.cjs`: 社員ページの削除操作と権限・エラー表示のスマホ操作テスト
 - `tests/delete-part-time.test.cjs`: 既存の管理者限定完全削除機能のテスト
 
 公開コードにはPublishable keyのみを使います。Secret key・service_role keyはブラウザへ配置しません。
