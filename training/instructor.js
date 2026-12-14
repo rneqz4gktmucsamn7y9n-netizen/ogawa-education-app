@@ -1,4 +1,4 @@
-import {renderTeacher as renderDrinkTeacher,showJudgment as showDrinkJudgment} from '../shared/drink-ui.js';
+import {renderTeacher as renderDrinkTeacher,showJudgment as showDrinkJudgment} from '../shared/drink-ui.js?v=direct1';
 import {api,rpc,login,logout,callback,readSession,esc,date,label,progress,isPass,photo,upload,root} from '../shared/training-api.js';
 const $=s=>document.querySelector(s);let owner=false,stores=[],learners=[],items=[],records=[],notes=[],events=[],directory=[],legacyPeople=[],drinkChecks=[],drinkSettingRequests=[],tab=new URLSearchParams(location.search).get('tab')==='qr'?'qr':'requests',learnerState='active',loading=false;
 const message=(text,error=false)=>{$('#message').hidden=!text;$('#message').textContent=text;$('#message').className='notice'+(error?' error':'');};

@@ -17,6 +17,8 @@
 
 退職した社員の完全削除は追加の `database/delete-employee.sql` が必要です。[設定と操作手順](database/delete-employee.md) を参照してください。
 
+指導者によるドリンクの一発合格は `database/drink-direct-pass.sql` を追加実行します。[設定と操作手順](docs/drink-direct-pass.md) を参照してください。
+
 ## テスト
 
 - `tests/learner-security.cjs`: PGlite（PostgreSQL）を使ったRLS・登録・判定・移行・既存データ保持テスト
